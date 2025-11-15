@@ -3,114 +3,117 @@
 class Main {
     public static void main(String[] args) {
 
-        // Задание 1: Пятницы месяца
-        System.out.println("=== Задание 1: Пятницы месяца ===");
-        int firstFriday = 3; // Первая пятница 3-го числа
+        // Задача 1: Объявление массивов
+        System.out.println("=== Задача 1: Объявление массивов ===");
 
-        for (int day = 1; day <= 31; day++) {
-            if ((day - firstFriday) % 7 == 0) {
-                System.out.println("Сегодня пятница, " + day + "-е число. Необходимо подготовить отчет");
+        // Целочисленный массив с помощью new
+        int[] intArray = new int[3];
+        intArray[0] = 1;
+        intArray[1] = 2;
+        intArray[2] = 3;
+
+        // Массив дробных чисел сразу заполненный значениями
+        double[] doubleArray = {1.57, 7.654, 9.986};
+
+        // Произвольный массив (строки)
+        String[] stringArray = {"Java", "Python", "C++", "JavaScript"};
+
+        System.out.println("Массивы созданы успешно!\n");
+
+        // Задача 2: Вывод массивов в прямом порядке
+        System.out.println("=== Задача 2: Вывод в прямом порядке ===");
+
+        System.out.println("Целочисленный массив:");
+        for (int i = 0; i < intArray.length; i++) {
+            if (i == intArray.length - 1) {
+                System.out.print(intArray[i]);
+            } else {
+                System.out.print(intArray[i] + ", ");
             }
         }
         System.out.println();
 
-        // Задание 2: Марафон - версия 1 (do-while)
-        System.out.println("=== Задание 2: Марафон (do-while) ===");
-        int distance1 = 0;
-        do {
-            int remaining = 42195 - distance1;
-            System.out.println("Держитесь! Осталось " + remaining + " метров");
-            distance1 += 500;
-        } while (distance1 <= 42195);
-        System.out.println();
-
-        // Задание 2: Марафон - версия 2 (for)
-        System.out.println("=== Задание 2: Марафон (for) ===");
-        for (int distance2 = 0; distance2 <= 42195; distance2 += 500) {
-            int remaining = 42195 - distance2;
-            System.out.println("Держитесь! Осталось " + remaining + " метров");
+        System.out.println("Массив дробных чисел:");
+        for (int i = 0; i < doubleArray.length; i++) {
+            if (i == doubleArray.length - 1) {
+                System.out.print(doubleArray[i]);
+            } else {
+                System.out.print(doubleArray[i] + ", ");
+            }
         }
         System.out.println();
 
-        // Задание 3: Парковка - версия 1 (while)
-        System.out.println("=== Задание 3: Парковка (while) ===");
-        int budget1 = 1000;
-        int days1 = 0;
-        int currentDay1 = 1;
-
-        while (budget1 >= 100) {
-            if (currentDay1 % 5 == 0) {
-                currentDay1++;
-                continue;
+        System.out.println("Строковый массив:");
+        for (int i = 0; i < stringArray.length; i++) {
+            if (i == stringArray.length - 1) {
+                System.out.print(stringArray[i]);
+            } else {
+                System.out.print(stringArray[i] + ", ");
             }
-            budget1 -= 100;
-            days1++;
-            currentDay1++;
         }
-        System.out.println("На бюджет 1000 рублей можно оставить машину на " + days1 + " дней");
+        System.out.println("\n");
 
-        // Задание 3: Парковка - версия 2 (for)
-        System.out.println("=== Задание 3: Парковка (for) ===");
-        int budget2 = 1000;
-        int days2 = 0;
+        // Задача 3: Вывод массивов в обратном порядке
+        System.out.println("=== Задача 3: Вывод в обратном порядке ===");
 
-        for (int currentDay2 = 1; budget2 >= 100; currentDay2++) {
-            if (currentDay2 % 5 == 0) {
-                continue;
+        System.out.println("Целочисленный массив (обратный порядок):");
+        for (int i = intArray.length - 1; i >= 0; i--) {
+            if (i == 0) {
+                System.out.print(intArray[i]);
+            } else {
+                System.out.print(intArray[i] + ", ");
             }
-            budget2 -= 100;
-            days2++;
         }
-        System.out.println("На бюджет 1000 рублей можно оставить машину на " + days2 + " дней");
         System.out.println();
 
-        // Задание 4: Накопления
-        System.out.println("=== Задание 4: Накопления ===");
-        int month = 0;
-        double total = 0;
-
-        while (true) {
-            month++;
-            total += 15000;
-
-            if (month % 6 == 0) {
-                total += total * 0.07;
-            }
-
-            System.out.println("Месяц " + month + ", сумма: " + String.format("%.2f", total) + " рублей");
-
-            if (total >= 12000000) {
-                break;
+        System.out.println("Массив дробных чисел (обратный порядок):");
+        for (int i = doubleArray.length - 1; i >= 0; i--) {
+            if (i == 0) {
+                System.out.print(doubleArray[i]);
+            } else {
+                System.out.print(doubleArray[i] + ", ");
             }
         }
-        System.out.println("Потребовалось месяцев: " + month);
         System.out.println();
 
-        // Задание 5: Умная зарядка
-        System.out.println("=== Задание 5: Умная зарядка ===");
-        int charge = 20;
-        int minute = 0;
-        int overheats = 0;
-
-        while (charge < 100 && overheats <= 3) {
-            minute++;
-
-            if (minute % 10 == 0) {
-                overheats++;
-                System.out.println("Перегрев! Пропускаем 2 минуты зарядки");
-                minute += 2; // Пропускаем 2 минуты
-                continue;
+        System.out.println("Строковый массив (обратный порядок):");
+        for (int i = stringArray.length - 1; i >= 0; i--) {
+            if (i == 0) {
+                System.out.print(stringArray[i]);
+            } else {
+                System.out.print(stringArray[i] + ", ");
             }
+        }
+        System.out.println("\n");
 
-            charge += 2;
-            System.out.println("Минута " + minute + ": заряд " + charge + "%");
+        // Задача 4: Преобразование нечетных чисел в четные
+        System.out.println("=== Задача 4: Преобразование нечетных чисел ===");
 
-            if (overheats >= 3) {
-                System.out.println("Зарядка прекращена. Текущий заряд: " + charge + "%");
-                break;
+        System.out.println("Исходный массив:");
+        for (int i = 0; i < intArray.length; i++) {
+            if (i == intArray.length - 1) {
+                System.out.print(intArray[i]);
+            } else {
+                System.out.print(intArray[i] + ", ");
+            }
+        }
+        System.out.println();
+
+        // Преобразование нечетных чисел в четные
+        for (int i = 0; i < intArray.length; i++) {
+            if (intArray[i] % 2 != 0) {
+                intArray[i] += 1;
             }
         }
 
-        System.out.println("Время зарядки составило " + minute + " минут");
+        System.out.println("Преобразованный массив:");
+        for (int i = 0; i < intArray.length; i++) {
+            if (i == intArray.length - 1) {
+                System.out.print(intArray[i]);
+            } else {
+                System.out.print(intArray[i] + ", ");
+            }
+        }
+        System.out.println();
     }
 }
